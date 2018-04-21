@@ -35,6 +35,7 @@ Depending on how the module is structured, its state might consist entirely out 
 
 Similar naming should be used when an action affects more than one object. For example:
 
+- `removeMultipleFromState(ids[])` / `removeMultipleItemsFromState(ids[])`
 - `removeAllFromState()` / `removeAllItemsFromState()`
 - `setAllInState()` / `setAllItemsInState()`
 
@@ -55,9 +56,9 @@ For example, the saga that processes a `todoList.actions.apiGetItems()` action s
 
 API saga actions should always start with `api`, followed by the HTTP method (`GET`/`POST`/`PUT`/`PATCH`/`DELETE`) they will be calling. Variations for `items` / `all` should be similar to those of reducer actions. For example:
 
-- `apiGet(id)` / `apiGetItem(id)`
-- `apiGetAll()` / `apiGetAllItems()`
-- `apiPost()` / `apiPostItem()
+- `apiGet(id)` / `apiGetItem(id)` / `apiGetMultiple(ids[]) / `apiGetAll()` / `apiGetAllItems()`
+- `apiPost(object)` / `apiPostItem(object)` / `apiPostMultiple(objects[])` / `apiPostMultipleItems(objects[])`
+- etc.
 
 ### Task saga actions
 
