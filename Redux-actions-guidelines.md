@@ -1,4 +1,4 @@
-# Redux actions naming conventions & best practices
+# Best practices & naming conventions
 
 The purpose of this naming convention for actions is that it should be obvious based on the name of the action where it can be used and how it will be processed.
 
