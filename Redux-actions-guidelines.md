@@ -104,7 +104,7 @@ If we dispatch an action, different parts of the code will each have their own r
 - The action creator (`actions.js`):  
   Describes an interface for creating its associated action object. Note that the parameters passed to the action creator need not be the same as the `action.payload` props; action creators can set default values, for example, or convert certain prop values to others (empty string to `NULL`, etc.). They can throw an error if a certain combination of parameters indicate a developer error (for example, attempting to create an edit action where all props are undefined). In general, action creators should standardize the action props as much as possible (for example by trimming strings or converting empty values to `NULL`) in order to keep the reducer / saga code simple.
 - The reducer / saga:  
-  Should validate the action payload props and throw an error if an invalid action is attempted (for example, if an invalid id is used, or if a non-nullable prop is set to `NULL`).
+  Should validate the action payload props and throw an error if an invalid action is attempted (for example, if an invalid id is used, or if a non-nullable prop is set to `NULL`). It is the responsibility of the reducer to prevent the state from going invalid.
 
 
 
