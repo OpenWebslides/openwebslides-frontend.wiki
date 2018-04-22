@@ -37,11 +37,12 @@ Similar naming should be used when an action affects more than one object. For e
 
 - `removeMultipleFromState(ids[])` / `removeMultipleItemsFromState(ids[])`
 - `removeAllFromState()` / `removeAllItemsFromState()`
-- `setAllInState()` / `setAllItemsInState()`
+- `setMultipleInState(objects[])` / `setMultipleItemsInState(objects[])`
 
-Reducer actions that deal with a single prop rather than objects should usually be named `set[something]InState()`. Examples:
+Reducer actions that deal with a single prop rather than objects should usually be named `set[something]InState()`, `toggle[someting]InState()`, etc. Examples:
 
 - `setSortingOrderInState(order)`
+- `toggleVisiblityFilterInState()`
 - `setApiRequestStatusInState(method, status)`
 - etc.
 
@@ -56,7 +57,7 @@ Because sagas can be used for two purposes (slide effects / asynchronous code), 
 
 As the name implies, API saga actions trigger some form of communication with the backend API. An API saga should only be concerned with making API calls and processing the response. It should not cause further side effects, in order to maximize reusability. If side effects are necessary, we should first dispatch a task saga action, which would `put()` an API saga action and then handles further side effects. 
 
-For example, the saga that processes a `todoList.actions.apiGetItems()` action should also process the response to its API call by doing `put(setItemsInState())` in order to persist the result of the API call in the state. It should *not* do things such as removing existing todo list items. In case such a side effect is necessary, a task saga action should be used instead (see below). For example, `todoList.actions.replaceCurrentItemsWithApiItems()`, which would first `put(removeAllItemsFromState())` in order to clear the todo list, then `put(apiGetItems())` in order to fetch the new ones and set them in the state. This way we can maximize the reusability of API sagas. (Say we did not do this and instead let the API saga take care of clearing the existing items, then if at a later stage we need to fetch items without clearing the list, then we would need to refactor (potentially large) parts of the code.)
+For example, the saga that processes a `todoList.actions.apiGetAllItems()` action should also process the response to its API call by doing `put(setMultipleItemsInState())` in order to persist the result of the API call in the state. It should *not* do things such as removing existing todo list items. In case such a side effect is necessary, a task saga action should be used instead (see below). For example, `todoList.actions.replaceCurrentItemsWithApiItems()`, which would first `put(removeAllItemsFromState())` in order to clear the todo list, then `put(apiGetAllItems())` in order to fetch the new ones and set them in the state. This way we can maximize the reusability of API sagas. (Say we did not do this and instead let the API saga take care of clearing the existing items, then if at a later stage we need to fetch items without clearing the list, then we would need to refactor (potentially large) parts of the code.)
 
 (Note: for the same reasons, an `apiDeleteItem()` action should not perform `put(removeItemFromState(id))` itself, since the removal is the reason for the API call, not a response to it, and thus should not be processed in the API saga.)
 
