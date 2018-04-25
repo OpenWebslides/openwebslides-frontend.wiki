@@ -100,12 +100,29 @@ Examples:
 
 If we dispatch an action, different parts of the code will each have their own responsibilities for validation. A summary:
 
-- The actionType (`actionTypes.js`):  
-  Describes the shape of the action object. These should only be directly used in the action creators. Outside of these, we should **never** directly dispatch action objects; instead, we should call the associated action creator and dispatch its return value.
-- The action creator (`actions.js`):  
-  Describes an interface for creating its associated action object. Note that the parameters passed to the action creator need not be the same as the `action.payload` props; action creators can set default values, for example, or convert certain prop values to others (empty string to `NULL`, etc.). They can throw an error if a certain combination of parameters indicate a developer error (for example, attempting to create an edit action where all props are undefined). In general, action creators should standardize the action props as much as possible (for example by trimming strings or converting empty values to `NULL`) in order to keep the reducer / saga code simple.
-- The reducer / saga:  
-  Should validate the action payload props and throw an error if an invalid action is attempted (for example, if an invalid id is used, or if a non-nullable prop is set to `NULL`). It is the responsibility of the reducer to prevent the state from going invalid.
+## The actionType (`actionTypes.js`)
+
+### Responsibilities
+Describes the shape of the action object. These should only be directly used in the action creators. Outside of these, we should **never** directly dispatch action objects; instead, we should call the associated action creator and dispatch its return value.
+
+### Naming
+Action type constants, like all constants, should be named in all caps and snake_case. Example: `ADD_ITEM`. The string value contained in the constant should be namespaced for easier debugging / conflict prevention: `todoList/ADD_ITEM_TO_STATE`. The flow type associated with the action should be named the same as its type constant, but in PascalCase (like all flow types) and ending in `Action`. Example: `AddItemToStateAction`.
+
+## The action creator (`actions.js`)
+
+### Responsibilities
+Describes an interface for creating its associated action object. Note that the parameters passed to the action creator need not be the same as the `action.payload` props; action creators can set default values, for example, or convert certain prop values to others (empty string to `NULL`, etc.). They can throw an error if a certain combination of parameters indicate a developer error (for example, attempting to create an edit action where all props are undefined). In general, action creators should standardize the action props as much as possible (for example by trimming strings or converting empty values to `NULL`) in order to keep the reducer / saga code simple.  
+
+### Naming
+Action creator names should map directly the type constants of the action object they return. Like all (non-React-component) functions, action creator should use camelCase. Example: `addItemToState()`.
+  
+## The reducer / saga
+
+### Responsibilities
+Should validate the action payload props and throw an error if an invalid action is attempted (for example, if an invalid id is used, or if a non-nullable prop is set to `NULL`). It is the responsibility of the reducer to prevent the state from going invalid.
+
+### Naming
+Reducers and sagas are functions, so they use camelCase. Their exact naming doesn't matter as much, as long as it is obvious which function does what and as long as the rootreducer and rootsaga for a given module are exported from the module index file as `reducer` and `saga`, respectively.
 
 
 
